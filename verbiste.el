@@ -129,6 +129,7 @@ If DECONJ is non-nil, deconjugate instead"
 	 (coding-system-for-write verbiste-buffer-coding-system))
     (save-excursion
       (set-buffer buffer)
+      (setq buffer-read-only nil)
       (erase-buffer)
       (verbiste-mode))
     (message "%s %s in the background"
@@ -225,6 +226,7 @@ This guess is based on the text surrounding the cursor."
   (use-local-map verbiste-mode-keymap)
   (setq mode-name "Verbiste")
   (setq major-mode 'verbiste-mode)
+  (setq buffer-read-only t)
   (if (eval-when-compile (fboundp 'run-mode-hooks))
       (run-mode-hooks 'verbiste-mode-hook) ;; xemacs21,emacs22 up
     (run-hooks 'verbiste-mode-hook)))      ;; emacs21

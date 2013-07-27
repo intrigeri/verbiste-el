@@ -129,7 +129,7 @@ If DECONJ is non-nil, deconjugate instead"
 	 (coding-system-for-write verbiste-buffer-coding-system))
     (save-excursion
       (set-buffer buffer)
-      (kill-region (point-min) (point-max))
+      (erase-buffer)
       (verbiste-mode))
     (message "%s %s in the background"
 	     (if deconj "Deconjugating" "Conjugating")

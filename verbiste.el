@@ -32,6 +32,11 @@
   :type 'boolean
   :group 'Verbiste)
 
+(defcustom verbiste-mode-hook nil
+  "*Hook run by `verbiste-mode'."
+  :type  'hook
+  :group 'Verbiste-Mode)
+
 ;;;;
 ;;;; Key binding customisation variables and helper functions
 ;;;;
@@ -219,7 +224,10 @@ This guess is based on the text surrounding the cursor."
 
   (use-local-map verbiste-mode-keymap)
   (setq mode-name "Verbiste")
-  (setq major-mode 'verbiste-mode))
+  (setq major-mode 'verbiste-mode)
+  (if (eval-when-compile (fboundp 'run-mode-hooks))
+      (run-mode-hooks 'verbiste-mode-hook) ;; xemacs21,emacs22 up
+    (run-hooks 'verbiste-mode-hook)))      ;; emacs21
 
 ;; for `M-x customize-mode' in a verbiste-mode buffer, because the group is
 ;; not called lower-case `verbiste-mode'

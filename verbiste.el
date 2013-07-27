@@ -213,7 +213,6 @@ This guess is based on the text surrounding the cursor."
     result))
 
 (defun verbiste-mode()
-  (interactive)
   (use-local-map verbiste-mode-keymap)
   (setq mode-name "Verbiste")
   (setq major-mode 'verbiste-mode))

@@ -218,6 +218,10 @@ This guess is based on the text surrounding the cursor."
   (setq mode-name "Verbiste")
   (setq major-mode 'verbiste-mode))
 
+;; for `M-x customize-mode' in a verbiste-mode buffer, because the group is
+;; not called lower-case `verbiste-mode'
+(put 'verbiste-mode 'custom-mode-group 'Verbiste-Mode)
+
 (defun verbiste-update-key-bindings ()
   "Update verbiste key bindings."
   (when verbiste-enable-key-bindings

@@ -27,11 +27,6 @@
   :prefix "verbiste-"
   :group 'external)
 
-(defcustom verbiste-always-quote-terms nil
-  "If t verbiste will always quote terms."
-  :type 'boolean
-  :group 'Verbiste)
-
 (defcustom verbiste-mode-hook nil
   "*Hook run by `verbiste-mode'."
   :type  'hook
@@ -107,17 +102,6 @@ Depending on your Emacs version and locales settings, you may want to change thi
   :type 'sexp
   :group 'Verbiste-Mode)
 
-(defun verbiste-quote (word)
-  "Quote WORD if necessary."
-  (if verbiste-always-quote-terms
-      (if (or (and (eq (aref word 0) ?\")
-		   (eq (aref word (- (length word) 1)) ?\"))
-	      (and (eq (aref word 0) ?\')
-		   (eq (aref word (- (length word) 1)) ?\')))
-	  word
-	(concat "'" word "'"))
-    word))
-
 (defun verbiste-get-answer (what deconj)
   "Receive the conjugation of WHAT from the verbiste and insert
 in the buffer.
@@ -136,10 +120,12 @@ If DECONJ is non-nil, deconjugate instead"
 	     (if deconj "Deconjugating" "Conjugating")
 	     word)
     (set-process-sentinel
-     (start-process "verbiste" buffer "sh" "-c"
-		    (format "%s %s"
-			    (if deconj "french-deconjugator" "french-conjugator -p")
-			    (verbiste-quote word)))
+     (apply 'start-process "verbiste" buffer
+            (append
+             (if deconj
+                 '("french-deconjugator")
+               '("french-conjugator" "-p"))
+             (list word)))
      'verbiste-bgproc-sentinel)))
 
 (defun verbiste-bgproc-sentinel (process msg)
